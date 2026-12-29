@@ -21,17 +21,17 @@ npm ci && npm test && npm run build && npm run digest
 1. Ghost Admin → Settings → Integrations → Add custom integration → скопировать Admin API Key.
 2. Локально: `.env` из `.env.example`.
 3. `npm ci && npm run build && npm run digest`.
-4. В GitHub Secrets: `GHOST_URL` = `https://your-site.ghost.io` (корень сайта, **без** `/ghost`), `GHOST_ADMIN_API_KEY`.
+4. В GitHub Secrets: `GHOST_URL` = `https://blog.themarfa.name` (корень сайта, **без** `/ghost`), `GHOST_ADMIN_API_KEY`.
 
 Первый запуск берёт посты за **7 дней**. Каждый следующий — только **после времени прошлого запуска**. Метка сохраняется в `state/last-run.json` (коммитится из CI).
 
-Запуск в GitHub: **Actions → Weekly digest → Run workflow**.
+Workflow **Weekly digest** выключен: почтовые рассылки на блогах отключены.
 
 ## Переменные
 
 | Переменная | Обязательно | По умолчанию |
 |------------|-------------|--------------|
-| `GHOST_URL` | да | `https://your-site.ghost.io` (без `/ghost`) |
+| `GHOST_URL` | да | `https://blog.themarfa.name` (без `/ghost`) |
 | `GHOST_ADMIN_API_KEY` | да | — |
 | `HF_TOKEN` | нет | Hugging Face (первый провайдер intro) |
 | `HF_TEXT_MODEL` | нет | `Qwen/Qwen3-4B-Instruct-2507` |
